@@ -13,11 +13,16 @@ public class Book {
     @JoinColumn(name = "author_id")
     private Author author;
 
+    @ManyToOne
+    @JoinColumn(name = "publisher_id")
+    private Publisher publisher;
+
     public Book() {}
 
-    public Book(String title, Author author) {
+    public Book(String title, Author author, Publisher publisher) {
         this.title = title;
         this.author = author;
+        this.publisher = publisher;
     }
 
     public Long getId() {
@@ -38,5 +43,13 @@ public class Book {
 
     public void setAuthor(Author author) {
         this.author = author;
+    }
+
+    public Publisher getPublisher() {
+        return publisher;
+    }
+
+    public void setPublisher(Publisher publisher) {
+        this.publisher = publisher;
     }
 }

@@ -13,13 +13,13 @@ public class Author {
     private String name;
 
     @OneToMany(mappedBy = "author")
-    private Set<Book> bookSet = new HashSet<>();
+    private Set<Book> books = new HashSet<>();
 
     @ManyToMany
     @JoinTable( name = "author_publisher",
             joinColumns = @JoinColumn(name = "author_id"),
             inverseJoinColumns = @JoinColumn(name = "publisher_id"))
-    private Set<Publisher> publisherSet = new HashSet<>();
+    private Set<Publisher> publishers = new HashSet<>();
 
     public Author() {}
 
@@ -32,11 +32,11 @@ public class Author {
     }
 
     public Set<Book> getBookSet() {
-        return bookSet;
+        return books;
     }
 
     public Set<Publisher> getPublisherSet() {
-        return publisherSet;
+        return publishers;
     }
 
     public String getName() {
