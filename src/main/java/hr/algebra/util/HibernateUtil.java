@@ -1,17 +1,22 @@
 package hr.algebra.util;
 
+
+import org.hibernate.HibernateException;
 import org.hibernate.SessionFactory;
-import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 
 public class HibernateUtil {
-    private static SessionFactory sessionFactory = null;
+    private static final SessionFactory sessionFactory;
 
     static {
-        Configuration cfg = new Configuration().configure();
-        StandardServiceRegistryBuilder builder = new StandardServiceRegistryBuilder()
-                .applySettings(cfg.getProperties());
-        sessionFactory = cfg.buildSessionFactory(builder.build());
+        try {
+            Configuration configuration = new Configuration();
+            configuration.configure("hibernate.cfg.xml");
+            sessionFactory = configuration.buildSessionFactory();
+        } catch (HibernateException ex) {
+            System.err.println("Initial SessionFactory creation failed." + ex);
+            throw new ExceptionInInitializerError(ex);
+        }
     }
 
     public static SessionFactory getSessionFactory() {
@@ -19,8 +24,6 @@ public class HibernateUtil {
     }
 
     public static void shutdown() {
-        if(sessionFactory != null) {
-            sessionFactory.close();
-        }
+        sessionFactory.close();
     }
 }

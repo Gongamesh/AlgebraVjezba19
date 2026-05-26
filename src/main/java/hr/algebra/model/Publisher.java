@@ -35,4 +35,12 @@ public class Publisher {
     public void setName(String name) {
         this.name = name;
     }
+
+    public Set<Book> getBooks() {
+        return books;
+    }
+
+    public Set<Author> getAuthors() {
+        return authors;
+    }
 }
